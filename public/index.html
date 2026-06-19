@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>ChiQ TV Remote</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">ChiQ&nbsp;Remote</div>
+      <div class="status" id="status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Not connected</span>
+      </div>
+    </header>
+
+    <!-- Connect screen -->
+    <section class="screen" id="screen-connect">
+      <h1>Connect to your TV</h1>
+      <p class="hint">Enter your ChiQ TV's IP address. Find it on the TV under
+        <em>Settings &rsaquo; Network &amp; Internet</em> or
+        <em>Settings &rsaquo; Device Preferences &rsaquo; About &rsaquo; Status</em>.</p>
+      <label for="host">TV IP address</label>
+      <input id="host" inputmode="decimal" autocomplete="off" placeholder="192.168.1.50" />
+      <button class="primary" id="btn-connect">Connect</button>
+      <p class="error" id="connect-error"></p>
+    </section>
+
+    <!-- Pairing screen -->
+    <section class="screen hidden" id="screen-pair">
+      <h1>Enter pairing code</h1>
+      <p class="hint">A 6-digit code should now be showing on your TV screen. Type it below.</p>
+      <input id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="123456" />
+      <button class="primary" id="btn-pair">Pair</button>
+      <button class="ghost" id="btn-cancel-pair">Cancel</button>
+      <p class="error" id="pair-error"></p>
+    </section>
+
+    <!-- Remote screen -->
+    <section class="screen hidden" id="screen-remote">
+      <div class="now-playing" id="now-playing"></div>
+
+      <div class="row top-row">
+        <button class="rkey power" data-power title="Power">⏻</button>
+        <button class="rkey" data-key="KEYCODE_TV_INPUT" title="Input">Input</button>
+        <button class="rkey" data-key="KEYCODE_SETTINGS" title="Settings">⚙</button>
+      </div>
+
+      <!-- D-pad -->
+      <div class="dpad">
+        <button class="dpad-btn up" data-key="KEYCODE_DPAD_UP" aria-label="Up">▲</button>
+        <button class="dpad-btn left" data-key="KEYCODE_DPAD_LEFT" aria-label="Left">◀</button>
+        <button class="dpad-btn ok" data-key="KEYCODE_DPAD_CENTER" aria-label="OK">OK</button>
+        <button class="dpad-btn right" data-key="KEYCODE_DPAD_RIGHT" aria-label="Right">▶</button>
+        <button class="dpad-btn down" data-key="KEYCODE_DPAD_DOWN" aria-label="Down">▼</button>
+      </div>
+
+      <div class="row nav-row">
+        <button class="rkey" data-key="KEYCODE_BACK">Back</button>
+        <button class="rkey" data-key="KEYCODE_HOME">Home</button>
+        <button class="rkey" data-key="KEYCODE_MENU">Menu</button>
+      </div>
+
+      <!-- Volume + channel rockers -->
+      <div class="rockers">
+        <div class="rocker">
+          <button class="rkey" data-key="KEYCODE_VOLUME_UP">Vol +</button>
+          <span class="rocker-label">VOL</span>
+          <button class="rkey" data-key="KEYCODE_VOLUME_DOWN">Vol −</button>
+        </div>
+        <div class="rocker mid">
+          <button class="rkey" data-key="KEYCODE_VOLUME_MUTE" title="Mute">🔇</button>
+          <span class="rocker-label" id="vol-readout">—</span>
+          <button class="rkey" data-key="KEYCODE_GUIDE" title="Guide">Guide</button>
+        </div>
+        <div class="rocker">
+          <button class="rkey" data-key="KEYCODE_CHANNEL_UP">CH +</button>
+          <span class="rocker-label">CH</span>
+          <button class="rkey" data-key="KEYCODE_CHANNEL_DOWN">CH −</button>
+        </div>
+      </div>
+
+      <!-- Media transport -->
+      <div class="row media-row">
+        <button class="rkey" data-key="KEYCODE_MEDIA_PREVIOUS" title="Previous">⏮</button>
+        <button class="rkey" data-key="KEYCODE_MEDIA_REWIND" title="Rewind">⏪</button>
+        <button class="rkey" data-key="KEYCODE_MEDIA_PLAY_PAUSE" title="Play/Pause">⏯</button>
+        <button class="rkey" data-key="KEYCODE_MEDIA_FAST_FORWARD" title="Fast forward">⏩</button>
+        <button class="rkey" data-key="KEYCODE_MEDIA_NEXT" title="Next">⏭</button>
+      </div>
+
+      <!-- App shortcuts -->
+      <div class="apps" id="apps"></div>
+
+      <!-- Number pad (collapsible) -->
+      <details class="numpad-wrap">
+        <summary>Number pad</summary>
+        <div class="numpad">
+          <button class="rkey" data-key="KEYCODE_1">1</button>
+          <button class="rkey" data-key="KEYCODE_2">2</button>
+          <button class="rkey" data-key="KEYCODE_3">3</button>
+          <button class="rkey" data-key="KEYCODE_4">4</button>
+          <button class="rkey" data-key="KEYCODE_5">5</button>
+          <button class="rkey" data-key="KEYCODE_6">6</button>
+          <button class="rkey" data-key="KEYCODE_7">7</button>
+          <button class="rkey" data-key="KEYCODE_8">8</button>
+          <button class="rkey" data-key="KEYCODE_9">9</button>
+          <button class="rkey" data-key="KEYCODE_INFO">Info</button>
+          <button class="rkey" data-key="KEYCODE_0">0</button>
+          <button class="rkey" data-key="KEYCODE_SEARCH" title="Search">🔍</button>
+        </div>
+      </details>
+
+      <button class="ghost full" id="btn-disconnect">Disconnect</button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
